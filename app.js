@@ -14,6 +14,10 @@
   const statusEl = document.getElementById("status");
   const previewCard = document.getElementById("previewCard");
   const previewEl = document.getElementById("preview");
+  const todayBtn = document.getElementById("todayBtn");
+  const todayStatusEl = document.getElementById("todayStatus");
+  const todayResultEl = document.getElementById("todayResult");
+  let todayShown = false;
 
   // Build per-prayer override rows
   for (const prayer of PRAYERS) {
@@ -218,6 +222,44 @@
     `;
     previewCard.classList.remove("hidden");
   }
+
+  function setTodayStatus(message, kind) {
+    todayStatusEl.textContent = message;
+    todayStatusEl.className = "status" + (kind ? ` ${kind}` : "");
+  }
+
+  async function loadTodayTimings() {
+    todayBtn.disabled = true;
+    setTodayStatus("Fetching today's prayer times…");
+    try {
+      const method = methodSelect.value;
+      const day = await fetchDayTimings(new Date(), method);
+      const items = PRAYERS.map((p) => {
+        const parsed = parseHHMM(day.timings[p]);
+        const time = parsed ? `${pad(parsed.hour)}:${pad(parsed.minute)}` : "-";
+        return `<li><span>${p}</span><strong>${time}</strong></li>`;
+      }).join("");
+      const methodLabel = methodSelect.options[methodSelect.selectedIndex].text;
+      todayResultEl.innerHTML = `
+        <p class="today-date">${day.year}-${pad(day.month)}-${pad(day.day)} &middot; ${methodLabel}</p>
+        <ul class="today-list">${items}</ul>
+      `;
+      todayResultEl.classList.remove("hidden");
+      setTodayStatus("");
+      todayShown = true;
+    } catch (err) {
+      console.error(err);
+      setTodayStatus(err.message || "Could not fetch today's prayer times.", "error");
+    } finally {
+      todayBtn.disabled = false;
+    }
+  }
+
+  todayBtn.addEventListener("click", loadTodayTimings);
+
+  methodSelect.addEventListener("change", () => {
+    if (todayShown) loadTodayTimings();
+  });
 
   generateBtn.addEventListener("click", async () => {
     generateBtn.disabled = true;

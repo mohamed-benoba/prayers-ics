@@ -133,6 +133,44 @@ button {
 button:hover { background: var(--accent-hover); }
 button:disabled { opacity: 0.6; cursor: not-allowed; }
 
+button.secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+button.secondary:hover { background: #101923; }
+
+.today-result {
+  margin-top: 12px;
+}
+
+.today-result.hidden { display: none; }
+
+.today-date {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin: 0 0 8px;
+}
+
+.today-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.today-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background: #101923;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
 .status {
   min-height: 1.2em;
   font-size: 0.9rem;
