@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tripoli Prayer Times &rarr; Calendar (ICS)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>🕌 Tripoli Prayer Times</h1>
+      <p class="subtitle">Generate a 7-day .ics calendar file for prayer times in Tripoli, Libya</p>
+    </header>
+
+    <section class="card">
+      <h2>1. Calculation method</h2>
+      <label class="field">
+        <span>Method</span>
+        <select id="method">
+          <option value="3" selected>Muslim World League</option>
+          <option value="5">Egyptian General Authority of Survey</option>
+          <option value="4">Umm Al-Qura University, Makkah</option>
+          <option value="8">Gulf Region</option>
+          <option value="2">Islamic Society of North America (ISNA)</option>
+          <option value="15">Moonsighting Committee Worldwide</option>
+        </select>
+      </label>
+      <p class="hint">City is fixed to Tripoli, Libya. Times come from the <a href="https://aladhan.com/prayer-times-api" target="_blank" rel="noopener">Aladhan Prayer Times API</a>.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. Reminder window around each prayer</h2>
+      <p class="hint">Each calendar event will span from <strong>(prayer time &minus; before)</strong> to <strong>(prayer time + after)</strong>. Example: prayer at 7:30, 5 min before / 10 min after &rarr; event from 7:25 to 7:40.</p>
+      <div class="row">
+        <label class="field">
+          <span>Minutes before</span>
+          <input type="number" id="beforeAll" min="0" max="180" value="5">
+        </label>
+        <label class="field">
+          <span>Minutes after</span>
+          <input type="number" id="afterAll" min="0" max="180" value="10">
+        </label>
+      </div>
+
+      <label class="checkbox-field">
+        <input type="checkbox" id="customizeToggle">
+        <span>Customize the window per prayer</span>
+      </label>
+
+      <div id="perPrayer" class="per-prayer hidden">
+        <div class="per-prayer-header">
+          <span>Prayer</span><span>Before (min)</span><span>After (min)</span>
+        </div>
+        <!-- rows injected by JS -->
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Generate</h2>
+      <button id="generateBtn" type="button">Generate &amp; download 7-day .ics</button>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section class="card hidden" id="previewCard">
+      <h2>Preview</h2>
+      <div id="preview" class="preview"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
